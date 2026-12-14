@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>纸鹭 PaperEgret · 公众号排版设计器</title>
+<link rel="icon" type="image/png" href="{{ICON}}">
+<style>/* STYLE */</style>
+</head>
+<body>
+<header class="mast">
+  <button class="brand" data-do="guide" title="纸鹭 PaperEgret · 使用指南与本地存储" aria-label="使用指南与本地存储"><img src="{{ICON}}" alt=""><b>纸鹭</b><span>PaperEgret</span></button>
+  <span class="vr"></span><span id="project"></span><span class="save-state" id="saved"></span>
+  <div class="actions">
+    <button class="btn bare start-guide" data-do="guide" data-icon="layers">使用指南</button>
+    <button id="undo" class="icon" title="撤销上一次操作" data-do="undo" data-icon="undo"></button>
+    <button id="redo" class="icon" title="重做" data-do="redo" data-icon="redo"></button>
+    <span class="vr"></span>
+    <button class="btn bare" data-do="open" data-icon="folder">打开</button>
+    <div class="popover"><button class="btn" id="export" aria-expanded="false" data-do="menu" data-icon="download">保存与导出 <i data-icon="down"></i></button>
+      <div id="menu" hidden>
+        <button data-do="work" data-icon="window">保存独立工作台 <small>HTML</small></button>
+        <button data-do="json" data-icon="folder">保存可编辑工程 <small>JSON</small></button>
+        <button data-do="save-style" data-icon="layers">只保存样式 <small>JSON</small></button>
+        <hr>
+        <button data-do="copy" data-icon="copy">直接复制全文 <small>含 SVG</small></button>
+        <button data-do="desktop" data-icon="image">桌面导出器 <small>GIF / PNG</small></button>
+        <button data-do="body" data-icon="code">导出微信正文 <small>HTML</small></button>
+        <button data-do="md" data-icon="text">导出原稿 <small>MD</small></button>
+        <hr>
+        <button data-do="ai" data-icon="spark">复制给 AI 的排版要求</button>
+        <button data-do="audit" data-icon="check">发布检查</button>
+        <button data-do="guide" data-icon="layers">使用指南与本地存储</button>
+        <button data-do="reset" data-icon="reset">恢复初始文稿与样式</button>
+      </div>
+    </div>
+    <button data-do="audit" class="btn audit-btn" data-icon="check">发布检查</button>
+    <button id="btn-copy-all" class="btn direct" data-do="copy" data-icon="copy" title="直接复制全文，微信可能过滤 SVG 和动效">复制全文</button>
+    <button id="btn-pack" class="btn primary" data-do="pictures" data-icon="image">发布图片版</button>
+  </div>
+</header>
+<main>
+  <aside class="catalog">
+    <nav id="tabs" class="tabs">
+      <button data-tab="styles" data-icon="layers">套装</button>
+      <button data-tab="library" data-icon="grid">组件库</button>
+      <button data-tab="draft" data-icon="pen">文稿</button>
+      <button data-tab="assets" data-icon="image">素材</button>
+    </nav>
+    <div id="left" class="scroll">
+      <div id="styles" class="pane">
+        <div id="sample" class="welcome" hidden><div><b>从你的第一篇图文开始</b><span>当前为示例稿，可随时更换。</span></div><button class="btn" data-do="new" data-icon="plus">新建</button></div>
+        <div class="section-title"><h2>风格套装 <small id="total-sets"></small></h2><button class="link" data-do="next" data-icon="shuffle">换一套</button></div>
+        <input class="seek" type="search" id="find-set" placeholder="搜索套装、标题、插画或边饰" aria-label="搜索套装">
+        <div id="design-filter" class="filters"></div>
+        <button id="compare" data-do="compare" data-icon="layers">同稿对比<span>一次看三套</span></button>
+        <p id="empty-search" class="hint" hidden>没有匹配的套装，换一个关键词或点「全部」。</p><div id="presets"></div>
+        <div class="section-title savedtitle"><h2>我的搭配</h2><button class="link" data-do="style-import" data-icon="upload">导入样式</button></div>
+        <div id="favorite"></div>
+        <button class="add" data-do="favorite" data-icon="plus">保存当前搭配</button>
+        <div class="hint">跨文章使用时，可导出样式文件，在另一篇中打开。</div>
+        <button class="ai" data-do="ai" data-icon="spark">复制给 AI 的排版要求</button>
+      </div>
+      <div id="library" class="pane" hidden></div>
+      <div id="draft" class="pane" hidden>
+        <div class="section-title"><h2>编辑原稿</h2><div class="flex"><button class="link grey" data-do="new" data-icon="plus">新建</button><button class="link" data-do="open" data-icon="folder">导入</button></div></div>
+        <div class="tools">
+          <button data-md="h1" title="文章标题">标题</button>
+          <button data-md="h2" title="章节标题">章节</button>
+          <button data-md="strong" title="强调文字"><b>B</b></button>
+          <button data-md="quote" title="金句" data-icon="quote"></button>
+          <button data-md="image" title="图片位置" data-icon="image"></button>
+          <button data-md="video" title="视频位置" data-icon="video"></button>
+          <button data-do="library" title="插入组件" data-icon="grid"></button>
+        </div>
+        <textarea id="source" spellcheck="false" aria-label="文章 Markdown 原稿" placeholder="粘贴 Markdown 或纯文本，正文实时预览"></textarea>
+        <div class="flex ends"><span id="counting"></span><button class="link" data-do="format">查看稿件格式</button></div>
+        <p class="hint">双击段落定位原稿，双击刊头或文末插画可改文案。图片和视频按文件名匹配。</p>
+      </div>
+      <div id="assets" class="pane" hidden></div>
+    </div>
+  </aside>
+  <section id="canvas">
+    <div id="preview-bar">
+      <div class="preview-title"><i data-icon="eye"></i>本地预览<span id="wordcount"></span></div>
+      <div class="seg" id="widths" aria-label="预览宽度"><button data-width="375">375</button><button data-width="400">400</button><button data-width="680">680</button></div>
+      <div class="preview-actions"><button class="icon" title="切换画布背景" aria-label="切换画布背景" data-do="surface" data-icon="image"></button><button class="icon" title="预览实际复制内容" data-do="paste" data-icon="clipboard"></button><button class="icon" title="深色模拟预览" data-do="dark" data-icon="moon"></button><button class="icon" title="专注预览（Esc 退出）" data-do="full" data-icon="expand"></button></div>
+    </div>
+    <div id="viewport" class="scroll">
+      <div id="paper">
+        <section id="paper-info"><h1 id="paper-title"></h1><div id="byline"></div></section>
+        <div id="paper-body"></div>
+      </div>
+    </div>
+    <nav id="rail">
+      <button data-jump="start" title="回到开头" data-icon="up">开头</button>
+      <button data-jump="chapter" title="下一章节" data-icon="list">章节</button>
+      <button data-jump="end" title="预览文末" data-icon="bottom">文末</button>
+    </nav>
+    <div id="preview-msg" hidden></div>
+  </section>
+  <aside class="inspector">
+    <nav class="tabs" id="props"><button data-prop="design" data-icon="sliders">样式设置</button><button data-prop="type" data-icon="type">正文排版</button></nav>
+    <div id="right" class="scroll"></div>
+    <div class="copy-settings"><div class="flex ends"><strong>复制全文时</strong><button class="link grey" data-do="paste" data-icon="eye">粘贴预览</button></div><div id="film-hint" hidden></div><div id="slot-options"></div><small id="slot-hint"></small><div class="wx-check"><div class="flex ends"><button class="link" id="still" aria-pressed="false" data-do="still">模拟停播</button><button class="link" data-do="pictures">发布图片版</button></div><small>直接复制可能丢失动效。建议先用图片版，再发到手机核对。</small></div></div>
+  </aside>
+</main>
+<nav id="mobile"><button data-pane="catalog" data-icon="layers">编辑</button><button data-pane="canvas" data-icon="eye">预览</button><button data-pane="inspector" data-icon="sliders">样式</button></nav>
+<div id="toast" role="status"></div>
+<dialog id="proof"><div id="proof-body"></div></dialog>
+<dialog id="dialog"><div id="modal"></div></dialog>
+<input type="file" id="file" accept=".md,.markdown,.txt,.json" hidden>
+<input type="file" id="one-file" hidden>
+<input type="file" id="files" multiple accept="image/*,video/*" hidden>
+<input type="file" id="directory" webkitdirectory multiple hidden>
+<!-- FILMS -->
+<script id="article-data" type="application/json"><!-- ARTICLE --></script>
+<script>
+'use strict';
+const INPUT=JSON.parse(document.getElementById('article-data').textContent);
+/* ENGINE */
+/* EDITOR */
+</script>
+</body>
+</html>

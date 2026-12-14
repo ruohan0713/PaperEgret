@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env*
+node_modules/
+dist/
+rendered/
+*.log
+*.zip
+.DS_Store
+Thumbs.db
+tests/*
+!tests/*.js
+!tests/*.py
+examples/*.html

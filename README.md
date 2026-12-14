@@ -5,11 +5,18 @@
 <p align="center">让刊头讲故事，让正文留点白。</p>
 <p align="center"><a href="https://github.com/ruohan0713/PaperEgret/releases/tag/v1.0.0-rc.1">v1.0.0-rc.1 候选版</a>　·　<a href="LICENSE">MIT</a>　·　离线编辑　·　无需注册</p>
 
+[![纸鹭 16 秒实机演示，同稿对比 15 套设计、切换刊头构图、预览文末并导出动图](docs/preview.gif)](docs/preview.gif)
+
 **[下载单文件设计器](https://github.com/ruohan0713/PaperEgret/releases/download/v1.0.0-rc.1/PaperEgret.html)**　·　[下载组件库](https://github.com/ruohan0713/PaperEgret/releases/download/v1.0.0-rc.1/Gallery.html)　·　[完整工具包 ZIP](https://github.com/ruohan0713/PaperEgret/releases/download/v1.0.0-rc.1/PaperEgret-v1.0.0-rc.1.zip)　·　[校验值](https://github.com/ruohan0713/PaperEgret/releases/download/v1.0.0-rc.1/SHA256SUMS.txt)
 
 下载 `PaperEgret.html`，用电脑上的 Chrome 或 Edge 打开。示例、组件和动图都在文件里。想先看看风格，可以翻 [15 张设计图册](docs/GALLERY.md)，或查 [每款效果、色值和配置键](docs/CATALOG.md)。
 
+<details>
+<summary>查看高清静态界面</summary>
+
 ![纸鹭实际界面，左侧挑套装，中间读文章，右侧调整样式](docs/studio.png)
+
+</details>
 
 > **微信兼容性**　手机预览中，8 张上传的 GIF 均显示正常且有动画，直接复制的 SVG 样例也收到正常反馈。保存后微信将这批 GIF 从 720 像素宽转为 640，其中 2 张从 48 帧变成 47 帧。本次未正式发表测试文章，未覆盖所有客户端。重视动效时优先用「发布图片版」，在微信里逐张插入原图，保存后再用手机看一遍。[验证记录与已知限制](docs/VERIFICATION.md)
 

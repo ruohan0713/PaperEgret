@@ -5,11 +5,19 @@
 <p align="center">让刊头讲故事，让正文留点白。</p>
 <p align="center"><a href="https://github.com/ruohan0713/PaperEgret/releases/tag/v1.0.0-rc.1">v1.0.0-rc.1 候选版</a>　·　<a href="LICENSE">MIT</a>　·　离线编辑　·　无需注册</p>
 
-[![纸鹭 16 秒实机演示，同稿对比 15 套设计、切换刊头构图、预览文末并导出动图](docs/preview.gif)](docs/preview.gif)
+[![纸鹭产品宣传片精彩片段，折纸白鹭、三栏试排、手机阅读模拟和动图导出](docs/trailer.webp)](https://github.com/ruohan0713/PaperEgret/releases/download/v1.0.0-rc.1/PaperEgret-4K.mp4)
+
+<p align="center"><b>48 秒产品宣传片</b>　·　<a href="https://github.com/ruohan0713/PaperEgret/releases/download/v1.0.0-rc.1/PaperEgret-4K.mp4">下载 4K 原片（128 MB）</a>　·　<a href="https://github.com/ruohan0713/PaperEgret/releases/download/v1.0.0-rc.1/PaperEgret-1080p.mp4">下载 1080p（36 MB）</a>　·　<a href="#实机演示">看实机操作</a></p>
 
 **[下载单文件设计器](https://github.com/ruohan0713/PaperEgret/releases/download/v1.0.0-rc.1/PaperEgret.html)**　·　[下载组件库](https://github.com/ruohan0713/PaperEgret/releases/download/v1.0.0-rc.1/Gallery.html)　·　[完整工具包 ZIP](https://github.com/ruohan0713/PaperEgret/releases/download/v1.0.0-rc.1/PaperEgret-v1.0.0-rc.1.zip)　·　[校验值](https://github.com/ruohan0713/PaperEgret/releases/download/v1.0.0-rc.1/SHA256SUMS.txt)
 
 下载 `PaperEgret.html`，用电脑上的 Chrome 或 Edge 打开。示例、组件和动图都在文件里。想先看看风格，可以翻 [15 张设计图册](docs/GALLERY.md)，或查 [每款效果、色值和配置键](docs/CATALOG.md)。
+
+## 实机演示
+
+给同一篇《沿途来信》试排 15 套设计，选中「溪畔翠鸟」，再切换构图、查看文末、导出动图。下面是 16 秒实机片段，剪去了等待时间。
+
+[![纸鹭 16 秒实机演示，同稿对比 15 套设计、切换刊头构图、预览文末并导出动图](docs/preview.gif)](docs/preview.gif)
 
 <details>
 <summary>查看高清静态界面</summary>
